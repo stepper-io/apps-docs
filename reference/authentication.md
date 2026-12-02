@@ -108,7 +108,7 @@ OAuth2 sub-config:
 | `refreshAccessTokenUrl` | `string \| (ctx) => string`            | Token-refresh endpoint. Usually the same as `accessTokenUrl`.                                                                     |
 | `scopes`                | `string[]`                             | Scopes requested during the authorization step.                                                                                   |
 | `enablePkce`            | `boolean`                              | Use PKCE for the authorization-code flow. Recommended whenever the provider supports it.                                          |
-| `clientCredentialsIn`   | `'headers' \| 'body' \| 'both'`        | Where to send the client ID/secret on the token request. Defaults to `headers`.                                                   |
+| `clientCredentialsIn`   | `'headers' \| 'body' \| 'both'`        | Where to send the client ID/secret on the token request. Defaults to `both`. Some providers (Kit is one) reject `both` with "more than one mechanism for authenticating the client", so set `body` or `headers` to match the provider's docs. |
 | `detectOAuth2Error`     | `(response, errorText) => {…} \| null` | Hook for providers that don't follow RFC 6749 error shapes. Return a normalised `{ isOAuth2Error, errorType, errorDescription }`. |
 
 `context.auth.access_token` is automatically populated. Refresh is
